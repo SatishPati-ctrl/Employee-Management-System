@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Employee Management System{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+{% if user.is_authenticated %}
+<header class="topbar">
+  <a class="brand" href="{% url 'dashboard' %}">EMS <span>Employee Management</span></a>
+  <nav><a href="{% url 'dashboard' %}">Dashboard</a><a href="{% url 'employee_list' %}">Employees</a>
+  <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="nav-button">Logout</button></form></nav>
+</header>
+{% endif %}
+<main class="container">
+  {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Employee Management System · Academic Project</footer>
+</body>
+</html>

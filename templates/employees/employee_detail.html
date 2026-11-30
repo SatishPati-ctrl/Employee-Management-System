@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Employee Details | EMS{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">{{ employee.employee_id }}</div><h1>{{ employee.first_name }} {{ employee.last_name }}</h1><p class="muted">{{ employee.designation }} · {{ employee.department }}</p></div>
+<div class="actions"><a class="btn primary" href="{% url 'employee_update' employee.pk %}">Edit Details</a><a class="btn danger" href="{% url 'employee_delete' employee.pk %}">Delete</a></div></div>
+<section class="panel"><h2>Employee Information</h2><div class="details-grid">
+{% for label,value in employee_fields %}<div><small>{{ label }}</small><strong>{{ value }}</strong></div>{% endfor %}
+<div><small>Email</small><strong>{{ employee.email }}</strong></div><div><small>Phone</small><strong>{{ employee.phone }}</strong></div>
+<div><small>Date of Joining</small><strong>{{ employee.date_of_joining|date:"d M Y" }}</strong></div><div><small>Salary</small><strong>₹{{ employee.salary }}</strong></div>
+<div><small>Status</small><strong>{{ employee.status }}</strong></div><div><small>Department</small><strong>{{ employee.department }}</strong></div>
+<div><small>Designation</small><strong>{{ employee.designation }}</strong></div>
+</div></section>
+{% endblock %}

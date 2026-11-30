@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Login | EMS{% endblock %}
+{% block content %}
+<section class="login-card">
+  <div class="eyebrow">WELCOME BACK</div><h1>Admin Login</h1>
+  <p class="muted">Sign in to manage employee records.</p>
+  {% if form.errors %}<div class="error">Username or password is incorrect. Please try again.</div>{% endif %}
+  <form method="post">{% csrf_token %}
+    <label for="id_username">Username</label>{{ form.username }}
+    <label for="id_password">Password</label>{{ form.password }}
+    <button class="btn primary full" type="submit">Login</button>
+  </form>
+</section>
+{% endblock %}

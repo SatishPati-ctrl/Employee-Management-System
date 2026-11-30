@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | EMS{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">OVERVIEW</div><h1>Dashboard</h1><p class="muted">Welcome, {{ request.user.username }}. Here's your workforce summary.</p></div>
+<a class="btn primary" href="{% url 'employee_create' %}">+ Add Employee</a></div>
+<div class="stats">
+  <div class="stat"><span>Total Employees</span><strong>{{ total_employees }}</strong></div>
+  <div class="stat"><span>Active Employees</span><strong>{{ active_employees }}</strong></div>
+  <div class="stat"><span>Inactive Employees</span><strong>{{ inactive_employees }}</strong></div>
+</div>
+<section class="panel"><div class="panel-heading"><h2>Recently Added</h2><a href="{% url 'employee_list' %}">View all →</a></div>
+{% if recent_employees %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Employee</th><th>Department</th><th>Designation</th><th>Status</th></tr></thead><tbody>
+{% for e in recent_employees %}<tr><td>{{ e.employee_id }}</td><td><a href="{% url 'employee_detail' e.pk %}">{{ e.first_name }} {{ e.last_name }}</a><small>{{ e.email }}</small></td><td>{{ e.department }}</td><td>{{ e.designation }}</td><td><span class="status {{ e.status|lower }}">{{ e.status }}</span></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">No employees added yet. Add your first employee to get started.</p>{% endif %}
+</section>
+{% endblock %}
